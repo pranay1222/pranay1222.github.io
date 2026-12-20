@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     staggerObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.25 });
+        }, { threshold: 0.05, rootMargin: '0px 0px -15px 0px' });
 
         targets.forEach((el) => {
             const words = prepareWords(el);
@@ -475,24 +475,29 @@ document.addEventListener('DOMContentLoaded', () => {
     let statsAnimated = false;
 
     function animateCounters() {
-        statNumbers.forEach((stat) => {
-            const target = parseInt(stat.getAttribute('data-target'), 10);
-            const duration = 1800;
-            const increment = target > 500 ? Math.ceil(target / (duration / 16)) : (target / (duration / 16));
-            let current = 0;
+        const duration = 1100;
+        const startTime = performance.now();
 
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    stat.textContent = Math.floor(current);
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    stat.textContent = target;
-                }
-            };
+        function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
 
-            updateCounter();
-        });
+            statNumbers.forEach((stat) => {
+                const target = parseInt(stat.getAttribute('data-target'), 10);
+                stat.textContent = Math.round(target * eased);
+            });
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                statNumbers.forEach((stat) => {
+                    stat.textContent = stat.getAttribute('data-target');
+                });
+            }
+        }
+
+        requestAnimationFrame(step);
     }
 
     const statsBar = document.querySelector('.stats-bar');
