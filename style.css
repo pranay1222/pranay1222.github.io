@@ -289,9 +289,28 @@ img {
 }
 
 .btn-primary {
+    position: relative;
+    overflow: hidden;
     background: var(--accent);
     color: #080c09;
     box-shadow: 0 0 20px rgba(116, 220, 56, 0.3);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -65%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: rotate(22deg);
+    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.btn-primary:hover::after {
+    left: 135%;
 }
 
 .btn-primary:hover {
@@ -443,6 +462,7 @@ img {
     width: 320px;
     height: 380px;
     margin: 0 auto;
+    border-radius: var(--radius-xl);
 }
 
 .about-image {
@@ -605,12 +625,11 @@ img {
 .skill-tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.9rem;
+    padding: 0.48rem 0.95rem;
     border-radius: var(--radius-full);
     background: rgba(116, 220, 56, 0.08);
-    border: 1px solid rgba(116, 220, 56, 0.12);
-    font-size: 0.82rem;
+    border: 1px solid rgba(116, 220, 56, 0.14);
+    font-size: 0.83rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: all var(--transition);
@@ -620,7 +639,7 @@ img {
     background: var(--accent-dim);
     border-color: var(--accent);
     color: var(--accent);
-    transform: scale(1.05);
+    transform: translateY(-2px);
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -1153,17 +1172,259 @@ img {
 }
 
 /* ════════════════════════════════════════════════════════════
-   SCROLL REVEAL ANIMATIONS
+   SCROLL REVEAL & REACTBITS-INSPIRED ANIMATIONS
+   (Dotted Waves, Cipher Reveal, Staggered Text, Blur Highlight,
+    Frame Border & Depth Card Spotlight)
    ════════════════════════════════════════════════════════════ */
+@property --beam-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(116, 220, 56, 0.35), var(--accent), #b4ff8a);
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: 1200;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(116, 220, 56, 0.45);
+}
+
+.dotted-waves-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 84% 76% at 50% 48%, rgba(0, 0, 0, 0.96) 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 84% 76% at 50% 48%, rgba(0, 0, 0, 0.96) 25%, transparent 100%);
+    z-index: 0;
+}
+
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    translate: 0 28px;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), translate 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.revealed {
     opacity: 1;
+    translate: 0 0;
+}
+
+/* Staggered Text */
+.stagger-word-wrap {
+    display: inline-block;
+    vertical-align: bottom;
+}
+
+.stagger-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(18px);
+    transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, filter, transform;
+}
+
+.accent .stagger-word {
+    padding-right: 0.08em;
+}
+
+.stagger-word.is-visible {
+    opacity: 1;
+    filter: blur(0);
     transform: translateY(0);
+}
+
+/* Cipher Reveal */
+[data-cipher] {
+    display: inline-block;
+}
+
+.cipher-char {
+    display: inline-block;
+    transition: color 0.3s ease, opacity 0.25s ease;
+}
+
+.cipher-char.is-scrambling {
+    opacity: 0.45;
+    color: var(--accent-hover);
+}
+
+.cipher-char.is-flash {
+    color: #c8ff9c;
+}
+
+/* Blur Highlight (About Bio) */
+.about-bio-blur {
+    filter: blur(6px);
+    opacity: 0.32;
+    transition: filter 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+.about-bio-blur.is-focused {
+    filter: blur(0);
+    opacity: 1;
+}
+
+.blur-hl {
+    display: inline;
+    padding: 0.06em 0.34em;
+    margin: 0 0.04em;
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-weight: 600;
+    background-image: linear-gradient(90deg, rgba(116, 220, 56, 0.24), rgba(116, 220, 56, 0.14));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    background-position: left center;
+    border-bottom: 1px solid rgba(116, 220, 56, 0);
+    transition:
+        background-size 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.5s ease;
+}
+
+.blur-hl.is-lit {
+    background-size: 100% 100%;
+    border-bottom-color: rgba(116, 220, 56, 0.5);
+}
+
+/* Frame Border (Orbiting Beam + Spotlight on Stat & Skill Cards) */
+[data-frame-border] {
+    position: relative;
+}
+
+[data-frame-border]::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+        from var(--beam-angle),
+        transparent 62%,
+        rgba(116, 220, 56, 0.85) 84%,
+        rgba(175, 255, 130, 0.95) 92%,
+        transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 2;
+    animation: frame-beam-spin 4.5s linear infinite;
+    animation-play-state: paused;
+}
+
+[data-frame-border]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(116, 220, 56, 0.09),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-frame-border] > * {
+    position: relative;
+    z-index: 1;
+}
+
+[data-frame-border]:hover::before,
+[data-frame-border]:hover::after {
+    opacity: 1;
+}
+
+[data-frame-border]:hover::before {
+    animation-play-state: running;
+}
+
+@keyframes frame-beam-spin {
+    to { --beam-angle: 360deg; }
+}
+
+/* Depth Card (3D Tilt + Radial Glare on Project, Cert & Portrait Cards) */
+[data-depth-card] {
+    position: relative;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+[data-depth-card].is-tilting {
+    transition:
+        transform 0.08s linear,
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+[data-depth-card]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        300px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(116, 220, 56, 0.12),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+[data-depth-card]:hover::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dotted-waves-canvas,
+    .scroll-progress {
+        display: none;
+    }
+
+    .reveal,
+    .stagger-word,
+    .about-bio-blur {
+        opacity: 1 !important;
+        filter: none !important;
+        translate: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .blur-hl {
+        background-size: 100% 100% !important;
+        border-bottom-color: rgba(116, 220, 56, 0.45) !important;
+        transition: none !important;
+    }
+
+    [data-frame-border]::before {
+        animation: none !important;
+    }
 }
 
 /* ════════════════════════════════════════════════════════════
