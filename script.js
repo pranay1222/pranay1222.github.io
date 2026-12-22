@@ -1,29 +1,96 @@
 /* ═══════════════════════════════════════════════════════════
    PORTFOLIO WEBSITE — JAVASCRIPT
-   ReactBits Pro-inspired animations + interactive features
+   akshtt.me editorial transitions + ReactBits Pro motion
    ═══════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // ── 1. TYPING EFFECT ──
+    let heroEntranceTriggered = false;
+    let triggerHeroEntrance = () => {};
+
+    // ── 1. COUNTER PRELOADER + 6-COLUMN CURTAIN WIPE (akshtt.me) ──
+    function initPreloaderAndCurtain() {
+        const preloader = document.getElementById('preloader');
+        const countEl = document.getElementById('preloaderCount');
+        const curtain = document.getElementById('curtainGrid');
+        const curtainCols = curtain ? curtain.querySelectorAll('.curtain-col') : [];
+
+        if (!preloader || !curtain || prefersReducedMotion) {
+            if (preloader) preloader.remove();
+            if (curtain) curtain.remove();
+            triggerHeroEntrance();
+            return;
+        }
+
+        curtainCols.forEach((col, i) => {
+            col.style.transitionDelay = `${i * 45}ms`;
+        });
+
+        let finished = false;
+        const duration = 820;
+        const start = performance.now();
+
+        function openCurtain() {
+            if (finished) return;
+            finished = true;
+            if (countEl) countEl.textContent = '100';
+            preloader.classList.add('is-done');
+            curtain.classList.add('is-open');
+
+            setTimeout(() => {
+                triggerHeroEntrance();
+            }, 260);
+
+            setTimeout(() => {
+                curtain.classList.add('is-hidden');
+            }, 1150);
+        }
+
+        preloader.addEventListener('click', openCurtain);
+
+        function tick(now) {
+            if (finished) return;
+            const elapsed = now - start;
+            const progress = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - progress, 2.2);
+            const val = Math.min(100, Math.round(eased * 100));
+
+            if (countEl) {
+                countEl.textContent = String(val).padStart(3, '0');
+            }
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                setTimeout(openCurtain, 100);
+            }
+        }
+
+        requestAnimationFrame(tick);
+        // Safety fallback so content is never blocked
+        setTimeout(openCurtain, 1600);
+    }
+
+
+    // ── 2. TYPING EFFECT ──
     const typingElement = document.getElementById('typing-text');
     const roles = [
         'Backend Software Developer',
-        'Java & Spring Enthusiast',
-        'Node.js & Express Engineer',
-        'AI Application Builder',
+        'Java & JDBC Engineer',
+        'Node.js & Express Developer',
+        'AI API Tool Builder',
         '150+ DSA Problem Solver',
         'B.Tech CSE (AI & ML) Student'
     ];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
-    const TYPING_SPEED = 80;
-    const DELETING_SPEED = 40;
+    const TYPING_SPEED = 78;
+    const DELETING_SPEED = 38;
     const PAUSE_AFTER_TYPING = 2000;
-    const PAUSE_AFTER_DELETING = 400;
+    const PAUSE_AFTER_DELETING = 380;
 
     function typeWriter() {
         if (!typingElement) return;
@@ -56,12 +123,11 @@ document.addEventListener('DOMContentLoaded', () => {
     typeWriter();
 
 
-    // ── 2. SCROLL PROGRESS HAIRLINE ──
+    // ── 3. SCROLL PROGRESS HAIRLINE ──
     const scrollProgress = document.getElementById('scrollProgress');
-    let progressRaf = false;
+    let scrollRaf = false;
 
     function updateScrollProgress() {
-        progressRaf = false;
         if (!scrollProgress) return;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
@@ -69,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // ── 3. DOTTED WAVES (Hero Ambient Canvas) ──
+    // ── 4. DOTTED WAVES (Hero Ambient Canvas) ──
     function initDottedWaves() {
         const canvas = document.getElementById('dottedWavesCanvas');
         const heroSection = document.getElementById('home');
@@ -144,11 +210,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 for (let c = 0; c < cols; c++) {
                     const baseX = offsetX + c * SPACING;
 
-                    // Calm multi-directional sine wave crest
                     const wave =
                         Math.sin(c * 0.28 + t * 0.9) * 0.5 +
                         Math.cos(r * 0.24 - t * 0.7) * 0.5;
-                    const crest = (wave + 1) * 0.5; // 0..1
+                    const crest = (wave + 1) * 0.5;
 
                     let rippleBoost = 0;
                     let liftY = Math.sin(c * 0.22 + r * 0.18 + t) * 2.5;
@@ -183,111 +248,63 @@ document.addEventListener('DOMContentLoaded', () => {
     initDottedWaves();
 
 
-    // ── 4. CIPHER REVEAL (Eyebrows & Hero Tagline) ──
-    function initCipherReveal() {
-        const cipherEls = document.querySelectorAll('[data-cipher]');
-        if (!cipherEls.length || prefersReducedMotion) return;
+    // ── 5. RANDOMIZED PER-CHAR FLICKER REVEAL (akshtt.me Hero Tagline) ──
+    const immediateRandomEls = [];
 
-        const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    function initRandomCharReveal() {
+        const els = document.querySelectorAll('[data-random-reveal]');
+        if (!els.length || prefersReducedMotion) return;
 
-        function setupElement(el) {
+        function splitChars(el) {
             const text = el.textContent.trim();
-            el.dataset.cipherOriginal = text;
             el.textContent = '';
-
-            const spans = [];
+            const chars = [];
             for (const ch of text) {
                 const span = document.createElement('span');
-                span.className = 'cipher-char';
+                span.className = 'rand-char';
                 span.textContent = ch === ' ' ? '\u00A0' : ch;
+                span.style.transitionDelay = `${Math.floor(Math.random() * 480)}ms`;
                 el.appendChild(span);
-                spans.push({ span, target: ch });
+                chars.push(span);
             }
-            return spans;
+            return chars;
         }
 
-        function runCipher(el, spans, totalMs = 950) {
-            if (el.dataset.cipherRunning === 'true') return;
-            el.dataset.cipherRunning = 'true';
-
-            const start = performance.now();
-            const tickMs = 52;
-            const len = spans.length;
-
-            const timer = setInterval(() => {
-                const elapsed = performance.now() - start;
-                const progress = Math.min(1, elapsed / totalMs);
-                const lockedCount = Math.floor(progress * len);
-
-                for (let i = 0; i < len; i++) {
-                    const { span, target } = spans[i];
-                    if (target === ' ' || target === ',' || target === "'" || target === '&') {
-                        span.textContent = target === ' ' ? '\u00A0' : target;
-                        span.classList.remove('is-scrambling');
-                        continue;
-                    }
-
-                    if (i < lockedCount) {
-                        if (span.classList.contains('is-scrambling')) {
-                            span.classList.remove('is-scrambling');
-                            span.classList.add('is-flash');
-                            setTimeout(() => span.classList.remove('is-flash'), 240);
-                        }
-                        span.textContent = target;
-                    } else {
-                        span.classList.add('is-scrambling');
-                        span.textContent = CHARS[Math.floor(Math.random() * CHARS.length)];
-                    }
-                }
-
-                if (progress >= 1) {
-                    clearInterval(timer);
-                    el.dataset.cipherRunning = 'false';
-                    spans.forEach(({ span, target }) => {
-                        span.textContent = target === ' ' ? '\u00A0' : target;
-                        span.classList.remove('is-scrambling');
-                    });
-                }
-            }, tickMs);
-        }
-
-        const cipherObserver = new IntersectionObserver((entries) => {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const spans = el._cipherSpans;
-                    if (spans) runCipher(el, spans);
-                    cipherObserver.unobserve(el);
+                    const chars = entry.target._randChars || [];
+                    chars.forEach((c) => c.classList.add('is-visible'));
+                    observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.35 });
+        }, { threshold: 0.1 });
 
-        cipherEls.forEach((el) => {
-            const spans = setupElement(el);
-            el._cipherSpans = spans;
-
-            if (el.getAttribute('data-cipher') === 'immediate') {
-                setTimeout(() => runCipher(el, spans, 1050), 120);
-                el.addEventListener('mouseenter', () => runCipher(el, spans, 650));
+        els.forEach((el) => {
+            el._randChars = splitChars(el);
+            if (el.closest('#home')) {
+                immediateRandomEls.push(el);
             } else {
-                cipherObserver.observe(el);
+                observer.observe(el);
             }
         });
     }
 
-    initCipherReveal();
+    initRandomCharReveal();
 
 
-    // ── 5. STAGGERED TEXT (Headings Glide Out of Soft Blur) ──
-    function initStaggeredText() {
-        const targets = document.querySelectorAll('[data-stagger-text]');
+    // ── 6. MASKED WORD / LINE RISE (akshtt.me Headings & Footer) ──
+    const immediateMaskEls = [];
+
+    function initMaskedRise() {
+        const targets = document.querySelectorAll('[data-masked-rise]');
         if (!targets.length || prefersReducedMotion) return;
 
-        function prepareWords(el) {
-            let wordIdx = 0;
-            const wordSpans = [];
+        function prepareMasks(el) {
+            let idx = 0;
+            const wordEls = [];
 
-            function walkAndSplit(node) {
+            function walk(node) {
                 const children = Array.from(node.childNodes);
                 children.forEach((child) => {
                     if (child.nodeType === Node.TEXT_NODE) {
@@ -299,56 +316,66 @@ document.addEventListener('DOMContentLoaded', () => {
                                 frag.appendChild(document.createTextNode(' '));
                             } else {
                                 const wrap = document.createElement('span');
-                                wrap.className = 'stagger-word-wrap';
-                                const word = document.createElement('span');
-                                word.className = 'stagger-word';
-                                word.textContent = token;
-                                word.style.transitionDelay = `${wordIdx * 55}ms`;
-                                wordIdx++;
-                                wrap.appendChild(word);
+                                wrap.className = 'mask-word-wrap';
+                                const inner = document.createElement('span');
+                                inner.className = 'mask-word';
+                                inner.textContent = token;
+                                inner.style.transitionDelay = `${idx * 55}ms`;
+                                idx++;
+                                wrap.appendChild(inner);
                                 frag.appendChild(wrap);
-                                wordSpans.push(word);
+                                wordEls.push(inner);
                             }
                         });
                         node.replaceChild(frag, child);
                     } else if (child.nodeType === Node.ELEMENT_NODE) {
-                        walkAndSplit(child);
+                        walk(child);
                     }
                 });
             }
 
-            walkAndSplit(el);
-            return wordSpans;
+            walk(el);
+            return wordEls;
         }
 
-        const staggerObserver = new IntersectionObserver((entries) => {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    const words = entry.target._staggerWords || [];
+                    const words = entry.target._maskWords || [];
                     words.forEach((w) => w.classList.add('is-visible'));
-                    staggerObserver.unobserve(entry.target);
+                    observer.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.05, rootMargin: '0px 0px -15px 0px' });
 
         targets.forEach((el) => {
-            const words = prepareWords(el);
-            el._staggerWords = words;
-
-            if (el.getAttribute('data-stagger-text') === 'immediate') {
-                requestAnimationFrame(() => {
-                    setTimeout(() => words.forEach((w) => w.classList.add('is-visible')), 80);
-                });
+            el._maskWords = prepareMasks(el);
+            if (el.getAttribute('data-masked-rise') === 'immediate') {
+                immediateMaskEls.push(el);
             } else {
-                staggerObserver.observe(el);
+                observer.observe(el);
             }
         });
     }
 
-    initStaggeredText();
+    initMaskedRise();
+
+    // Wire hero entrance callback so it fires right as preloader curtain opens
+    triggerHeroEntrance = () => {
+        if (heroEntranceTriggered) return;
+        heroEntranceTriggered = true;
+        immediateMaskEls.forEach((el) => {
+            (el._maskWords || []).forEach((w) => w.classList.add('is-visible'));
+        });
+        immediateRandomEls.forEach((el) => {
+            (el._randChars || []).forEach((c) => c.classList.add('is-visible'));
+        });
+    };
+
+    initPreloaderAndCurtain();
 
 
-    // ── 6. BLUR HIGHLIGHT (About Bio Key Phrases Sweep) ──
+    // ── 7. BLUR HIGHLIGHT (About Bio Key Phrases Sweep) ──
     function initBlurHighlight() {
         const bioContainer = document.querySelector('[data-blur-highlight]');
         if (!bioContainer) return;
@@ -369,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 bioObserver.unobserve(bioContainer);
             });
-        }, { threshold: 0.3 });
+        }, { threshold: 0.25 });
 
         bioObserver.observe(bioContainer);
     }
@@ -377,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initBlurHighlight();
 
 
-    // ── 7. DEPTH CARD 3D TILT + FRAME BORDER SPOTLIGHT ──
+    // ── 8. DEPTH CARD 3D TILT + FRAME BORDER SPOTLIGHT ──
     function initInteractiveCards() {
         if (!hasFinePointer || prefersReducedMotion) return;
 
@@ -400,8 +427,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-                const nx = (x / rect.width) * 2 - 1;  // -1 .. 1
-                const ny = (y / rect.height) * 2 - 1; // -1 .. 1
+                const nx = (x / rect.width) * 2 - 1;
+                const ny = (y / rect.height) * 2 - 1;
 
                 const rx = (-ny * MAX_ROTATION).toFixed(2);
                 const ry = (nx * MAX_ROTATION).toFixed(2);
@@ -421,16 +448,35 @@ document.addEventListener('DOMContentLoaded', () => {
     initInteractiveCards();
 
 
-    // ── 8. NAVBAR ACTIVE STATE & SCROLL HANDLERS ──
+    // ── 9. SUBTLE SCROLL PARALLAX + NAVBAR + SCROLL PROGRESS ──
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
     const backToTopBtn = document.getElementById('backToTop');
+    const footerBackTop = document.getElementById('footerBackTop');
     const navbar = document.querySelector('.navbar');
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+
+    function updateParallax() {
+        if (prefersReducedMotion || window.innerWidth <= 768) return;
+        const scrollY = window.scrollY;
+        parallaxEls.forEach((el) => {
+            const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+            const rect = el.getBoundingClientRect();
+            if (rect.bottom > -200 && rect.top < window.innerHeight + 200) {
+                const offset = (scrollY * speed).toFixed(1);
+                el.style.transform = `translate3d(0, ${offset}px, 0)`;
+            }
+        });
+    }
 
     function onScroll() {
-        if (!progressRaf) {
-            progressRaf = true;
-            requestAnimationFrame(updateScrollProgress);
+        if (!scrollRaf) {
+            scrollRaf = true;
+            requestAnimationFrame(() => {
+                scrollRaf = false;
+                updateScrollProgress();
+                updateParallax();
+            });
         }
 
         const scrollY = window.scrollY;
@@ -463,14 +509,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     updateScrollProgress();
 
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
+    const scrollTopFn = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (backToTopBtn) backToTopBtn.addEventListener('click', scrollTopFn);
+    if (footerBackTop) footerBackTop.addEventListener('click', scrollTopFn);
 
 
-    // ── 9. STAT COUNTER ANIMATION ──
+    // ── 10. STAT COUNTER ANIMATION ──
     const statNumbers = document.querySelectorAll('.stat-number');
     let statsAnimated = false;
 
@@ -508,14 +552,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 animateCounters();
             }
         });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
 
     if (statsBar) {
         statsObserver.observe(statsBar);
     }
 
 
-    // ── 10. SCROLL REVEAL ANIMATIONS ──
+    // ── 11. SCROLL REVEAL ANIMATIONS ──
     const revealElements = document.querySelectorAll(
         '.skill-category, .project-card, .cert-card, .contact-card, ' +
         '.about-image-wrapper, .about-content, .highlight-item, .stat-card'
@@ -530,12 +574,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 revealObserver.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
     revealElements.forEach((el) => revealObserver.observe(el));
 
 
-    // ── 11. PROJECT FILTER ──
+    // ── 12. PROJECT FILTER ──
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
@@ -561,7 +605,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ── 12. SMOOTH SCROLL FOR NAV LINKS ──
+    // ── 13. SMOOTH SCROLL FOR NAV LINKS ──
     navLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
@@ -574,7 +618,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ── 13. CONTACT FORM HANDLER ──
+    // ── 14. CONTACT FORM HANDLER ──
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {

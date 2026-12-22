@@ -4,14 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pranay Banait — Backend-Focused Software Developer</title>
-    <meta name="description" content="Portfolio of Pranay Banait, a Backend-Focused Software Developer and B.Tech CSE (AI & ML) student specializing in Java, Node.js, distributed logic, DSA, and AI applications.">
+    <meta name="description" content="Portfolio of Pranay Banait, a final-year B.Tech CSE (AI & ML) student building modular backend services in Java, Node.js, and SQL with 150+ DSA problems solved.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Film Grain & 6-Column Editorial Guides (akshtt.me aesthetic) -->
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="editorial-guides" aria-hidden="true">
+        <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+
+    <!-- Counter Preloader + 6-Column Curtain Reveal -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader-top">
+            <span class="preloader-mark">PRANAY™</span>
+            <span class="preloader-skip">CLICK TO SKIP</span>
+        </div>
+        <div class="preloader-center">
+            <div class="preloader-badge">PB</div>
+            <div class="preloader-count" id="preloaderCount">000</div>
+        </div>
+        <div class="preloader-bottom">BACKEND SOFTWARE DEVELOPER · INDORE</div>
+    </div>
+
+    <div class="curtain-grid" id="curtainGrid" aria-hidden="true">
+        <div class="curtain-col"></div>
+        <div class="curtain-col"></div>
+        <div class="curtain-col"></div>
+        <div class="curtain-col"></div>
+        <div class="curtain-col"></div>
+        <div class="curtain-col"></div>
+    </div>
+
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- ═══════════════════ FLOATING PILL NAVBAR ═══════════════════ -->
@@ -30,6 +58,8 @@
     <section class="hero" id="home">
         <div class="hero-bg">
             <canvas id="dottedWavesCanvas" class="dotted-waves-canvas" aria-hidden="true"></canvas>
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="hero-thermal-glow" aria-hidden="true"></div>
             <div class="radar-rings">
                 <div class="ring ring-1"></div>
                 <div class="ring ring-2"></div>
@@ -40,14 +70,20 @@
             <div class="glow-orb glow-orb-2"></div>
         </div>
 
-        <div class="hero-content container">
-            <p class="hero-eyebrow"><span aria-hidden="true">👋</span> <span data-cipher="immediate">HELLO, I'M PRANAY BANAIT</span></p>
-            <h1 class="hero-title" data-stagger-text="immediate">
-                Building <span class="accent">Scalable Backends</span> &amp; <span class="accent">Intelligent</span> Systems
+        <div class="hero-content container" data-parallax="0.14">
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>[ AVAILABLE FOR 2027 SDE ROLES &amp; INTERNSHIPS ]</span>
+            </div>
+
+            <p class="hero-eyebrow" data-random-reveal>SOFTWARE DEVELOPER BASED IN INDORE · PRANAY BANAIT</p>
+
+            <h1 class="hero-title" data-masked-rise="immediate">
+                Building <span class="accent">Modular Backends</span> &amp; <span class="accent">Reliable</span> Systems
             </h1>
+
             <p class="hero-subtitle">
-                Backend-Focused Software Developer &amp; B.Tech CSE (AI &amp; ML) student at SVVV Indore. 
-                Passionate about Java architectures, multithreaded systems, 150+ DSA problem solving, and modern AI/RAG integrations.
+                Final-year B.Tech CSE (AI &amp; ML) student with strong fundamentals in OOP, relational databases, and backend services using Java, JavaScript, Node.js, and SQL.
             </p>
 
             <div class="hero-typing">
@@ -78,7 +114,7 @@
         <!-- Stats Cards -->
         <div class="stats-bar container">
             <div class="stat-card" data-frame-border>
-                <span class="stat-number" data-target="6">0</span><span class="stat-plus">+</span>
+                <span class="stat-number" data-target="5">0</span><span class="stat-plus">+</span>
                 <span class="stat-label">Featured Projects</span>
             </div>
             <div class="stat-card" data-frame-border>
@@ -90,39 +126,50 @@
                 <span class="stat-label">B.Tech Graduating Year</span>
             </div>
             <div class="stat-card" data-frame-border>
-                <span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span>
-                <span class="stat-label">Tech &amp; Tools Mastered</span>
+                <span class="stat-number" data-target="18">0</span><span class="stat-plus">+</span>
+                <span class="stat-label">Tech &amp; Core Skills</span>
             </div>
+        </div>
+
+        <div class="hero-scroll-cue" aria-hidden="true">
+            <span>SCROLL</span>
+            <div class="scroll-pulse-line"></div>
         </div>
     </section>
 
     <!-- ═══════════════════ ABOUT SECTION ═══════════════════ -->
     <section class="section about" id="about">
         <div class="container">
-            <p class="section-eyebrow" data-cipher>WHO I AM</p>
-            <h2 class="section-title" data-stagger-text>About <span class="accent">Me</span></h2>
+            <p class="section-eyebrow" data-random-reveal>(ABOUT)</p>
+            <h2 class="section-title" data-masked-rise>About <span class="accent">Me</span></h2>
 
             <div class="about-grid">
                 <div class="about-image-wrapper">
+                    <div class="about-photo-meta">
+                        <span>01 / 01</span>
+                        <span>INDORE, IN</span>
+                    </div>
                     <div class="about-image-frame" data-depth-card>
                         <img src="assets/profile.jpg" alt="Pranay Banait" class="about-image">
+                        <div class="photo-hairlines" aria-hidden="true">
+                            <span></span><span></span>
+                        </div>
                         <div class="about-image-border"></div>
+                    </div>
+                    <div class="about-photo-caption">
+                        <span>PRANAY BANAIT</span>
+                        <span>CGPA 6.72 / 10</span>
                     </div>
                 </div>
 
                 <div class="about-content">
-                    <h3 class="about-heading">Backend-Focused Developer Crafting Reliable, High-Performance Software</h3>
+                    <h3 class="about-heading">Backend-Focused Developer Crafting Modular, Testable Software</h3>
                     <div class="about-bio-blur" data-blur-highlight>
                         <p class="about-text">
-                            I am <span class="blur-hl">Pranay Banait</span>, a Computer Science Engineering student specializing in 
-                            Artificial Intelligence and Machine Learning at Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore. 
-                            I focus on <span class="blur-hl">backend architecture, multithreading, and RESTful APIs</span>, with hands-on experience in 
-                            Java, Node.js, Express, MySQL, MongoDB, and modern web technologies.
+                            I am <span class="blur-hl">Pranay Banait</span>, a final-year B.Tech Computer Science and Engineering (AI &amp; ML) student at Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore. I focus on <span class="blur-hl">modular backend services, OOP, and relational databases</span> using Java, JavaScript, Node.js, and SQL.
                         </p>
                         <p class="about-text">
-                            With <span class="blur-hl">150+ algorithmic problems solved</span> across LeetCode and GeeksforGeeks, I thrive on 
-                            designing efficient data structures, implementing <span class="blur-hl">deadlock-free graph scheduling algorithms</span>, and integrating 
-                            intelligent LLM APIs into practical end-user applications.
+                            With <span class="blur-hl">150+ algorithmic problems solved</span> across LeetCode, GeeksforGeeks, and Code360, I enjoy building <span class="blur-hl">deadlock-free graph engines and unit-tested APIs</span> rather than shipping fragile demos.
                         </p>
                     </div>
 
@@ -130,22 +177,22 @@
                         <div class="highlight-item">
                             <div class="highlight-icon"><i class="fas fa-graduation-cap"></i></div>
                             <div>
-                                <h4>B.Tech in CSE (AI &amp; ML) • 2023 – 2027</h4>
-                                <p>Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore • CGPA: 6.5</p>
+                                <h4>B.Tech in CSE (AI &amp; ML) • Aug 2023 – Jul 2027</h4>
+                                <p>Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore • CGPA: 6.72/10</p>
                             </div>
                         </div>
                         <div class="highlight-item">
                             <div class="highlight-icon"><i class="fas fa-server"></i></div>
                             <div>
-                                <h4>Backend &amp; Distributed Architecture</h4>
-                                <p>Java, Multithreading, DAG Engines, RESTful APIs, Node.js, MySQL</p>
+                                <h4>Backend &amp; Relational Databases</h4>
+                                <p>Java, Node.js, Express.js, MySQL, MongoDB, SQL Server, RESTful APIs</p>
                             </div>
                         </div>
                         <div class="highlight-item">
                             <div class="highlight-icon"><i class="fas fa-code-branch"></i></div>
                             <div>
-                                <h4>Problem Solving &amp; Modern AI</h4>
-                                <p>150+ DSA Problems Solved • Generative AI &amp; RAG Architecture</p>
+                                <h4>Testing, CI/CD &amp; Problem Solving</h4>
+                                <p>150+ DSA Problems (LeetCode, GFG, Code360) • JUnit 5, Jest, GitHub Actions</p>
                             </div>
                         </div>
                     </div>
@@ -165,77 +212,102 @@
 
     <!-- ═══════════════════ SKILLS SECTION ═══════════════════ -->
     <section class="section skills" id="skills">
-        <div class="container">
-            <p class="section-eyebrow" data-cipher>WHAT I DO</p>
-            <h2 class="section-title" data-stagger-text>Technical <span class="accent">Skills</span></h2>
-            <p class="section-subtitle">Core competencies, languages, frameworks, and developer tools</p>
+        <!-- Low-opacity kinetic watermark stack (akshtt.me /about backdrop) -->
+        <div class="skills-watermark" aria-hidden="true" data-parallax="-0.08">
+            <span>JAVA · JAVASCRIPT · SQL · NODE.JS · EXPRESS</span>
+            <span>MYSQL · MONGODB · JUNIT 5 · JEST · GITHUB ACTIONS</span>
+            <span>DAG · MULTITHREADING · REST APIS · GEMINI API</span>
+        </div>
 
-            <div class="skills-categories">
-                <!-- Category 1: Languages & Core -->
+        <div class="container">
+            <p class="section-eyebrow" data-random-reveal>(STACK &amp; FUNDAMENTALS)</p>
+            <h2 class="section-title" data-masked-rise>Skills &amp; <span class="accent">Competencies</span></h2>
+            <p class="section-subtitle">Aligned directly with my latest engineering stack and core fundamentals</p>
+
+            <div class="skills-categories skills-grid-6">
+                <!-- Category 1: Languages -->
                 <div class="skill-category" data-frame-border>
                     <div class="category-header">
                         <div class="category-icon"><i class="fas fa-code"></i></div>
-                        <h3>Languages &amp; Core Subjects</h3>
+                        <h3>Languages</h3>
                     </div>
                     <div class="skill-tags">
                         <span class="skill-tag">Java (Core &amp; OOP)</span>
-                        <span class="skill-tag">JavaScript (ES6+)</span>
+                        <span class="skill-tag">JavaScript</span>
                         <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">Data Structures &amp; Algorithms</span>
-                        <span class="skill-tag">Object-Oriented Programming</span>
-                        <span class="skill-tag">Multithreading &amp; Concurrency</span>
                     </div>
                 </div>
 
-                <!-- Category 2: Backend & APIs -->
+                <!-- Category 2: Web & Backend -->
                 <div class="skill-category" data-frame-border>
                     <div class="category-header">
                         <div class="category-icon"><i class="fas fa-server"></i></div>
-                        <h3>Backend &amp; API Development</h3>
+                        <h3>Web &amp; Backend</h3>
                     </div>
                     <div class="skill-tags">
                         <span class="skill-tag">Node.js</span>
                         <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">Spring Boot (Learning)</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">EJS</span>
+                        <span class="skill-tag">JDBC</span>
                         <span class="skill-tag">RESTful APIs</span>
-                        <span class="skill-tag">Authentication &amp; Authorization</span>
-                        <span class="skill-tag">CRUD Operations</span>
-                        <span class="skill-tag">JDBC &amp; DAO Architecture</span>
-                        <span class="skill-tag">EJS Templating</span>
                     </div>
                 </div>
 
-                <!-- Category 3: Databases & Cloud -->
+                <!-- Category 3: Testing & CI/CD -->
                 <div class="skill-category" data-frame-border>
                     <div class="category-header">
-                        <div class="category-icon"><i class="fas fa-cubes"></i></div>
-                        <h3>Databases &amp; Cloud</h3>
+                        <div class="category-icon"><i class="fas fa-vial"></i></div>
+                        <h3>Testing &amp; CI/CD</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JUnit 5</span>
+                        <span class="skill-tag">Jest</span>
+                        <span class="skill-tag">Unit Testing</span>
+                        <span class="skill-tag">GitHub Actions</span>
+                        <span class="skill-tag">Postman</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Databases -->
+                <div class="skill-category" data-frame-border>
+                    <div class="category-header">
+                        <div class="category-icon"><i class="fas fa-database"></i></div>
+                        <h3>Databases</h3>
                     </div>
                     <div class="skill-tags">
                         <span class="skill-tag">MySQL</span>
                         <span class="skill-tag">MongoDB</span>
                         <span class="skill-tag">SQL Server</span>
-                        <span class="skill-tag">Render Cloud Deployment</span>
-                        <span class="skill-tag">Relational Schema Design</span>
-                        <span class="skill-tag">Indexing &amp; Query Optimization</span>
                     </div>
                 </div>
 
-                <!-- Category 4: Tools, Testing & AI -->
+                <!-- Category 5: Developer Tools -->
                 <div class="skill-category" data-frame-border>
                     <div class="category-header">
                         <div class="category-icon"><i class="fas fa-tools"></i></div>
-                        <h3>Tools, Testing &amp; AI</h3>
+                        <h3>Developer Tools</h3>
                     </div>
                     <div class="skill-tags">
                         <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub Actions (CI/CD)</span>
-                        <span class="skill-tag">Apache Maven</span>
-                        <span class="skill-tag">Postman</span>
-                        <span class="skill-tag">JUnit 5 &amp; Jest Testing</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Maven</span>
+                        <span class="skill-tag">Render</span>
+                        <span class="skill-tag">VS Code</span>
                         <span class="skill-tag">Google Gemini API</span>
-                        <span class="skill-tag">RAG Applications</span>
-                        <span class="skill-tag">React.js</span>
+                    </div>
+                </div>
+
+                <!-- Category 6: Core Concepts -->
+                <div class="skill-category" data-frame-border>
+                    <div class="category-header">
+                        <div class="category-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>Core Concepts</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Data Structures &amp; Algorithms (150+ problems)</span>
+                        <span class="skill-tag">OOP</span>
+                        <span class="skill-tag">Multithreading / Concurrency</span>
                     </div>
                 </div>
             </div>
@@ -245,15 +317,23 @@
     <!-- ═══════════════════ PROJECTS SECTION ═══════════════════ -->
     <section class="section projects" id="projects">
         <div class="container">
-            <p class="section-eyebrow" data-cipher>MY WORK</p>
-            <h2 class="section-title" data-stagger-text>Featured <span class="accent">Projects</span></h2>
-            <p class="section-subtitle">Real-world applications showcasing backend architecture, graph algorithms, and AI</p>
+            <div class="projects-editorial-head">
+                <div>
+                    <p class="section-eyebrow left-align" data-random-reveal>(SELECTED WORK)</p>
+                    <h2 class="section-title left-align" data-masked-rise>Featured <span class="accent">Projects</span></h2>
+                </div>
+                <div class="projects-index-meta">
+                    <span class="proj-count">(05)</span>
+                    <span class="proj-years">2025 TO 2026</span>
+                </div>
+            </div>
+            <p class="section-subtitle left-align">Real systems I built and can walk through line by line—no fake hype</p>
 
             <!-- Filter Buttons -->
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">All (6)</button>
+            <div class="project-filters left-align">
+                <button class="filter-btn active" data-filter="all">All (5)</button>
                 <button class="filter-btn" data-filter="backend">Backend &amp; Java</button>
-                <button class="filter-btn" data-filter="ai">AI &amp; RAG</button>
+                <button class="filter-btn" data-filter="ai">AI &amp; APIs</button>
                 <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
             </div>
 
@@ -268,18 +348,39 @@
                         <div class="project-overlay">
                             <a href="https://github.com/pranay1222/SmartTaskScheduler.git" target="_blank" rel="noopener noreferrer" class="project-link" title="Source Code"><i class="fab fa-github"></i></a>
                         </div>
-                        <span class="project-badge">Backend • Java</span>
+                        <span class="project-badge">Backend • 2026</span>
                     </div>
                     <div class="project-info">
                         <h3>Smart Task Scheduler</h3>
-                        <p>Engineered a task dependency engine using a Directed Acyclic Graph (DAG) with DFS cycle detection and Kahn’s BFS topological sorting to guarantee conflict-free execution. Implemented multithreaded background automation via Java ScheduledExecutorService and tested with 9 JUnit 5 test suites.</p>
+                        <p>Engineered a task dependency engine using a Directed Acyclic Graph (DAG) with DFS cycle detection and Kahn’s BFS topological sort. Added multithreaded background automation via Java’s ScheduledExecutorService, JVM ShutdownHook, and 9 JUnit 5 unit tests using in-memory Fake DAOs.</p>
                         <div class="project-tech">
-                            <span>Java</span><span>MySQL</span><span>JDBC</span><span>JUnit 5</span><span>Maven</span><span>Multithreading</span>
+                            <span>Java</span><span>MySQL</span><span>JDBC</span><span>JUnit 5</span><span>Maven</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2: Automated Bus Scheduling System -->
+                <!-- Project 2: DSA AI Assistant (algo/desk) -->
+                <div class="project-card" data-category="ai" data-depth-card>
+                    <div class="project-image">
+                        <div class="project-image-placeholder">
+                            <i class="fas fa-terminal project-icon-large"></i>
+                            <span class="project-preview-title">algo/desk • API Proxy</span>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="https://github.com/pranay1222" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub Profile"><i class="fab fa-github"></i></a>
+                        </div>
+                        <span class="project-badge">AI &amp; APIs • 2025</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>DSA AI Assistant (algo/desk)</h3>
+                        <p>Interactive Data Structures &amp; Algorithms study workbench backed by a Node.js and Express.js API proxy (/api/ask, /health) keeping credentials secure on the server. Supports strict validation, explanation/dry-run/quick-reference modes, and HTML-escaped Markdown rendering.</p>
+                        <div class="project-tech">
+                            <span>Node.js</span><span>Express.js</span><span>JavaScript (ES6+)</span><span>Gemini REST API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Automated Bus Scheduling System -->
                 <div class="project-card" data-category="backend" data-depth-card>
                     <div class="project-image">
                         <div class="project-image-placeholder">
@@ -289,60 +390,18 @@
                         <div class="project-overlay">
                             <a href="https://github.com/pranay1222/automated-bus-scheduling-backend.git" target="_blank" rel="noopener noreferrer" class="project-link" title="Source Code"><i class="fab fa-github"></i></a>
                         </div>
-                        <span class="project-badge">Backend &amp; CI/CD</span>
+                        <span class="project-badge">Backend &amp; CI/CD • 2026</span>
                     </div>
                     <div class="project-info">
                         <h3>Automated Bus Scheduling &amp; Route Management</h3>
-                        <p>Full-stack resource management backend automating bus, crew, and duty assignments. Features collision-detection RESTful APIs preventing overlapping vehicle allocations, utilization tracking dashboards, Jest unit testing, and GitHub Actions CI/CD workflows.</p>
+                        <p>Full-stack scheduling backend automating bus, crew, and duty assignments. Features conflict-detection RESTful APIs preventing overlapping vehicle or personnel allocations, utilization reporting dashboards, Jest unit testing, and GitHub Actions CI/CD workflows.</p>
                         <div class="project-tech">
-                            <span>Node.js</span><span>Express.js</span><span>MySQL</span><span>Bootstrap</span><span>GitHub Actions</span><span>Jest</span>
+                            <span>Node.js</span><span>Express.js</span><span>MySQL</span><span>Jest</span><span>GitHub Actions</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 3: DSA AI Chatbot -->
-                <div class="project-card" data-category="ai" data-depth-card>
-                    <div class="project-image">
-                        <div class="project-image-placeholder">
-                            <i class="fas fa-robot project-icon-large"></i>
-                            <span class="project-preview-title">AI Coding Mentor</span>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/pranay1222" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub Profile"><i class="fab fa-github"></i></a>
-                        </div>
-                        <span class="project-badge">AI / ML</span>
-                    </div>
-                    <div class="project-info">
-                        <h3>DSA AI Chatbot</h3>
-                        <p>An intelligent AI mentor powered by the Google Gemini API engineered specifically for Data Structures and Algorithms. Clarifies programming concepts, evaluates time and space complexities, and helps students debug tricky recursion and dynamic programming problems.</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span><span>Google Gemini API</span><span>Node.js</span><span>REST APIs</span><span>Prompt Engineering</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4: PDF QA Chatbot (RAG) -->
-                <div class="project-card" data-category="ai" data-depth-card>
-                    <div class="project-image">
-                        <div class="project-image-placeholder">
-                            <i class="fas fa-file-pdf project-icon-large"></i>
-                            <span class="project-preview-title">RAG Document Intelligence</span>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/pranay1222/PDF-QA-Chatbot.git" target="_blank" rel="noopener noreferrer" class="project-link" title="Source Code"><i class="fab fa-github"></i></a>
-                        </div>
-                        <span class="project-badge">AI &amp; RAG</span>
-                    </div>
-                    <div class="project-info">
-                        <h3>PDF QA Chatbot (RAG System)</h3>
-                        <p>A Retrieval-Augmented Generation (RAG) system enabling users to upload PDF documents and extract context-grounded answers in natural language. Uses vector semantic search to retrieve the most relevant passages before prompting the generative AI model.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>LangChain</span><span>Gemini API</span><span>Vector Search</span><span>RAG</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 5: High-Performance URL Shortener -->
+                <!-- Project 4: High-Performance URL Shortener -->
                 <div class="project-card" data-category="backend" data-depth-card>
                     <div class="project-image">
                         <div class="project-image-placeholder">
@@ -356,14 +415,14 @@
                     </div>
                     <div class="project-info">
                         <h3>High-Performance URL Shortener</h3>
-                        <p>A fast, scalable URL redirection service built with Node.js and MongoDB. Generates unique 8-character hashed slugs, supports custom alias endpoints, logs visit timestamps and click metrics, and provides an intuitive responsive dashboard.</p>
+                        <p>A fast URL redirection service built with Node.js and MongoDB. Generates unique 8-character hashed slugs, supports custom alias endpoints, logs visit timestamps and click metrics, and provides a clean analytics view.</p>
                         <div class="project-tech">
                             <span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>EJS</span><span>REST APIs</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 6: Rove & Rest (Airbnb Clone) -->
+                <!-- Project 5: Rove & Rest (Airbnb Clone) -->
                 <div class="project-card" data-category="fullstack" data-depth-card>
                     <div class="project-image">
                         <div class="project-image-placeholder">
@@ -377,9 +436,9 @@
                     </div>
                     <div class="project-info">
                         <h3>Rove &amp; Rest — Vacation Rental Platform</h3>
-                        <p>Comprehensive accommodation marketplace inspired by Airbnb. Features complete CRUD operations for property listings, cloud image uploads, user authentication/authorization, Mapbox location visualization, and interactive review and rating systems.</p>
+                        <p>Accommodation marketplace built with Node.js, Express, MongoDB, and EJS. Features full CRUD operations for property listings, cloud image uploads, authentication/authorization, Mapbox location visualization, and interactive review systems.</p>
                         <div class="project-tech">
-                            <span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>EJS</span><span>Bootstrap</span><span>Mapbox</span>
+                            <span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>EJS</span><span>Mapbox</span>
                         </div>
                     </div>
                 </div>
@@ -390,9 +449,9 @@
     <!-- ═══════════════════ ACHIEVEMENTS & CERTIFICATIONS SECTION ═══════════════════ -->
     <section class="section certifications" id="certifications">
         <div class="container">
-            <p class="section-eyebrow" data-cipher>MILESTONES &amp; CREDENTIALS</p>
-            <h2 class="section-title" data-stagger-text>Certifications &amp; <span class="accent">Achievements</span></h2>
-            <p class="section-subtitle">Verified professional credentials, industry certifications, and problem-solving milestones</p>
+            <p class="section-eyebrow" data-random-reveal>(MILESTONES &amp; CREDENTIALS)</p>
+            <h2 class="section-title" data-masked-rise>Achievements &amp; <span class="accent">Certifications</span></h2>
+            <p class="section-subtitle">Verified credentials and algorithmic problem-solving milestones</p>
 
             <div class="certifications-grid">
                 <!-- Cert 1: IBM SQL -->
@@ -401,7 +460,7 @@
                     <div class="cert-info">
                         <h3>IBM – SQL: A Practical Introduction for Querying Databases</h3>
                         <span class="cert-issuer"><i class="fas fa-check-circle"></i> Coursera / IBM Authorized</span>
-                        <p class="cert-desc">Mastered relational database concepts, complex JOIN operations, aggregate functions, nested subqueries, and table schema management with SQL.</p>
+                        <p class="cert-desc">Mastered relational database concepts, JOIN operations, aggregate functions, nested subqueries, and schema management with SQL.</p>
                     </div>
                 </div>
 
@@ -411,7 +470,7 @@
                     <div class="cert-info">
                         <h3>Web Development Certification</h3>
                         <span class="cert-issuer"><i class="fas fa-check-circle"></i> Apna College</span>
-                        <p class="cert-desc">Comprehensive training in modern full-stack web development, frontend interfaces, Node.js backend services, Express middleware, and database integrations.</p>
+                        <p class="cert-desc">Training in full-stack web development, frontend interfaces, Node.js backend services, Express middleware, and database integrations.</p>
                     </div>
                 </div>
 
@@ -421,7 +480,7 @@
                     <div class="cert-info">
                         <h3>Web Design Certification</h3>
                         <span class="cert-issuer"><i class="fas fa-check-circle"></i> Kaushal Program</span>
-                        <p class="cert-desc">Focused on responsive layouts, CSS styling architectures, modern UI components, accessibility standards, and intuitive user experiences.</p>
+                        <p class="cert-desc">Focused on responsive layouts, CSS architectures, modern UI components, and clear user experiences.</p>
                     </div>
                 </div>
 
@@ -430,8 +489,8 @@
                     <div class="cert-icon"><i class="fas fa-brain"></i></div>
                     <div class="cert-info">
                         <h3>150+ DSA Problems Solved</h3>
-                        <span class="cert-issuer"><i class="fas fa-trophy"></i> LeetCode &amp; GeeksforGeeks</span>
-                        <p class="cert-desc">Actively solved 150+ challenging algorithmic problems covering Arrays, HashMaps, Trees, Graphs (DAG, DFS/BFS, Topological Sort), and Dynamic Programming.</p>
+                        <span class="cert-issuer"><i class="fas fa-trophy"></i> LeetCode, GeeksforGeeks &amp; Code360</span>
+                        <p class="cert-desc">Solved 150+ algorithmic problems across Arrays, HashMaps, Trees, Graphs (DAG, DFS/BFS, Topological Sort), and Dynamic Programming.</p>
                     </div>
                 </div>
             </div>
@@ -441,8 +500,8 @@
     <!-- ═══════════════════ CONTACT SECTION ═══════════════════ -->
     <section class="section contact" id="contact">
         <div class="container">
-            <p class="section-eyebrow" data-cipher>GET IN TOUCH</p>
-            <h2 class="section-title" data-stagger-text>Contact <span class="accent">Me</span></h2>
+            <p class="section-eyebrow" data-random-reveal>(GET IN TOUCH)</p>
+            <h2 class="section-title" data-masked-rise>Contact <span class="accent">Me</span></h2>
             <p class="section-subtitle">Interested in collaborating or discussing software engineering opportunities? Feel free to reach out!</p>
 
             <div class="contact-grid">
@@ -468,7 +527,7 @@
                             <h4>Location</h4>
                             <p>Indore, Madhya Pradesh, India</p>
                         </div>
-                    </div>
+                    </a>
                     <a href="https://discord.com/users/1283757015201611780" target="_blank" rel="noopener noreferrer" class="contact-card">
                         <div class="contact-card-icon"><i class="fab fa-discord"></i></div>
                         <div>
@@ -480,7 +539,7 @@
                         <div class="contact-card-icon"><i class="fas fa-briefcase"></i></div>
                         <div>
                             <h4>Current Status</h4>
-                            <p>Open for SDE Roles &amp; Internships</p>
+                            <p>Open for 2027 SDE Roles &amp; Internships</p>
                         </div>
                     </div>
                 </div>
@@ -519,50 +578,34 @@
         </div>
     </section>
 
-    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <!-- ═══════════════════ EDITORIAL STAGGERED FOOTER (akshtt.me aesthetic) ═══════════════════ -->
     <footer class="footer">
         <div class="footer-watermark">Pranay Banait</div>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <h3 class="footer-logo"><span class="accent">&lt;</span>Pranay<span class="accent">/&gt;</span></h3>
-                    <p>Backend-Focused Software Developer crafting reliable distributed services, multithreaded systems, and AI applications.</p>
-                    <div class="footer-socials">
-                        <a href="https://github.com/pranay1222" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/pranay-banait-75939128a/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://x.com/banait99144" target="_blank" rel="noopener noreferrer" title="Twitter / X"><i class="fab fa-x-twitter"></i></a>
-                        <a href="https://www.instagram.com/pranay_banait22/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://discord.com/users/1283757015201611780" target="_blank" rel="noopener noreferrer" title="Discord"><i class="fab fa-discord"></i></a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h4>Navigation</h4>
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#certifications">Certifications</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                <div class="footer-links">
-                    <h4>Specializations</h4>
-                    <a href="#projects">Backend Engineering</a>
-                    <a href="#projects">Java &amp; Multithreading</a>
-                    <a href="#projects">Node.js &amp; REST APIs</a>
-                    <a href="#projects">AI &amp; RAG Architecture</a>
-                    <a href="#skills">Data Structures &amp; Algorithms</a>
-                </div>
-                <div class="footer-links">
-                    <h4>Connect</h4>
-                    <a href="https://github.com/pranay1222" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-                    <a href="https://www.linkedin.com/in/pranay-banait-75939128a/" target="_blank" rel="noopener noreferrer">LinkedIn Network</a>
-                    <a href="https://x.com/banait99144" target="_blank" rel="noopener noreferrer">Twitter / X</a>
-                    <a href="mailto:pranaybanait221204@gmail.com">Direct Email</a>
-                    <a href="assets/Pranay_Banait_Resume.pdf" download="Pranay_Banait_Resume.pdf" target="_blank">Resume PDF</a>
-                </div>
+        <div class="container footer-editorial">
+            <div class="footer-top-meta">
+                <span>GET IN TOUCH</span>
+                <span class="footer-avail">[ AVAILABLE FOR 2027 ROLES ]</span>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Pranay Banait. All rights reserved. • Building practical software through code, problem-solving, and continuous learning.</p>
+
+            <div class="footer-stepped-headline" data-masked-rise>
+                <span class="step-line step-1">LET'S BUILD</span>
+                <span class="step-line step-2">SOMETHING</span>
+                <span class="step-line step-3 accent">THAT FEELS ALIVE.</span>
+            </div>
+
+            <div class="footer-links-row">
+                <a href="mailto:pranaybanait221204@gmail.com">MAIL</a>
+                <a href="https://www.linkedin.com/in/pranay-banait-75939128a/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+                <a href="https://github.com/pranay1222" target="_blank" rel="noopener noreferrer">GITHUB</a>
+                <a href="https://x.com/banait99144" target="_blank" rel="noopener noreferrer">TWITTER</a>
+                <a href="https://www.instagram.com/pranay_banait22/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+                <a href="https://discord.com/users/1283757015201611780" target="_blank" rel="noopener noreferrer">DISCORD</a>
+                <a href="assets/Pranay_Banait_Resume.pdf" download="Pranay_Banait_Resume.pdf" target="_blank">RESUME PDF</a>
+            </div>
+
+            <div class="footer-bottom editorial-bottom">
+                <p>Because reliable software isn't luck. It's fundamentals, patience, and refusing to ship broken code.</p>
+                <button type="button" class="footer-top-btn" id="footerBackTop">BACK TO TOP ↑</button>
             </div>
         </div>
     </footer>
